@@ -1,0 +1,42 @@
+{
+  "energydrink": {
+    "name": "Energy Drink",
+    "price": 1500,
+    "effect": "energyDrink"
+  },
+  "fakemustache": {
+    "name": "🕶️ Fake Mustache",
+    "price": 500,
+    "effect": "fakeMustache"
+  },
+  "crimepass": {
+    "name": "🚓 Crime Pass",
+    "price": 1500,
+    "effect": "crimePass"
+  },
+  "insideinformant": {
+    "name": "📡 Inside Informant",
+    "price": 5000,
+    "effect": "insideInformant"
+  },
+  "luckybait": {
+    "name": "🎣 Lucky Bait",
+    "price": 500,
+    "effect": "luckyBait"
+  },
+  "fishingboat": {
+    "name": "🚤 Fishing Boat",
+    "price": 75000,
+    "effect": "fishingBoat"
+  },
+  "padlock": {
+    "name": "🔒 Padlock",
+    "price": 1000,
+    "effect": "padlock"
+  },
+  "lockpick": {
+    "name": "🔑 Lockpick",
+    "price": 5000,
+    "effect": "lockpick"
+  }
+}

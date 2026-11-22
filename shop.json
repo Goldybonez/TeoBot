@@ -1,0 +1,80 @@
+{
+  "bookmark": {
+    "name": "Bookmark",
+    "price": 10000
+  },
+  "poster": {
+    "name": "Slug Co. Poster",
+    "price": 50000
+  },
+  "woodenrod": {
+    "name": "🪵 Wooden Rod",
+    "price": 0,
+    "fishingRod": "wooden"
+  },
+  "carbonrod": {
+    "name": "🔩 Carbon Rod",
+    "price": 2000,
+    "fishingRod": "carbon"
+  },
+  "diamondrod": {
+    "name": "💎 Diamond Rod",
+    "price": 5000,
+    "fishingRod": "diamond"
+  },
+  "alienrod": {
+    "name": "👽 Alien Rod",
+    "price": 10000,
+    "fishingRod": "alien"
+  },
+  "yellow": {
+    "name": "Yellow Profile Card",
+    "price": 1500,
+    "profileBackground": "yellow"
+  },
+  "red": {
+    "name": "Red Profile Card",
+    "price": 1500,
+    "profileBackground": "red"
+  },
+  "green": {
+    "name": "Green Profile Card",
+    "price": 1500,
+    "profileBackground": "green"
+  },
+  "blue": {
+    "name": "Blue Profile Card",
+    "price": 1500,
+    "profileBackground": "blue"
+  },
+  "black": {
+    "name": "Black Profile Card",
+    "price": 1500,
+    "profileBackground": "black"
+  },
+  "chrome": {
+    "name": "Chrome Profile Card",
+    "price": 2500,
+    "profileBackground": "chrome"
+  },
+  "slugco": {
+    "name": "Slug Co. Premium Profile Card",
+    "price": 10000,
+    "profileBackground": "slugco"
+  },
+  "tiger": {
+    "name": "Tiger Premium Profile Card",
+    "price": 10000,
+    "profileBackground": "tiger"
+  },
+  "fire": {
+    "name": "Fire Premium Profile Card",
+    "price": 10000,
+    "profileBackground": "fire"
+  },
+  "galaxy": {
+    "name": "Galaxy Premium Profile Card",
+    "price": 10000,
+    "profileBackground": "galaxy"
+  }
+}
