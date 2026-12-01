@@ -2170,82 +2170,100 @@ if (/^!gta6event(?:\s|$)/i.test(message.content)) {
     return message.reply(GTA6_EVENT_ANNOUNCEMENT);
 }
  
-if (message.content.trim().toLowerCase() === "!help") {
-    const helpText = `
-📖 Teo Bot Commands
+if (message.content.trim().toLowerCase() === "!secrets") {
+    return message.reply(
+        "🎲 Secret Commands\n\n" +
+        "!roll\n" +
+        "!8ball\n" +
+        "!joke\n\n" +
+        "There may be more hidden commands waiting to be discovered..."
+    );
+}
 
-📊 **Profile & Stats**
-!profile - View your profile card, Global XP, and skill levels
-Each next level requires 100 × your current level in XP; levels continue past 50.
+const helpMatch = message.content.trim().match(/^!help(?:\s+([a-z]+))?$/i);
+if (helpMatch) {
+    const helpTopic = (helpMatch[1] || "").toLowerCase();
+    const helpTexts = {
+        "": `
+📖 TeoBot Help
+
+💰 Economy
+!daily • !work • !crime • !rob • !give
+
+🎣 Fishing
+!fish • !fishdex • !sellfish
+
+🎰 Casino
+!slots • !blackjack • !roulette • !coinflip • !craps
+
+🏪 Store & Items
+!shop • !boostshop • !inventory • !buy
+
+👤 Profile
+!profile • !balance • !achievements • !leaderboard
+
+⭐ Premium
+!premium • !premiumshop
+
+❓ More Help
+!help economy
+!help fishing
+!help casino
+!help profile
+
+🎉 Discover hidden fun commands as you play!
+        `.trim(),
+        economy: `
+💰 Economy Commands
+
+!daily - Claim daily rewards
+!work - Earn Teo Coins from a job
+!crime - High risk, high reward
+!rob @user - Attempt a robbery
+!give @user amount - Transfer coins
+
+Tip: Crime and robbery can pay big, but they can also fail.
+        `.trim(),
+        fishing: `
+🎣 Fishing Commands
+
+!fish - Catch fish and collectibles
+!fishdex - View discovered fish
+!sellfish - Sell fish for coins
+!sellcollectible - Sell collectibles
+!fishingrod - Equip rods
+
+Tip: Better rods improve your fishing experience.
+        `.trim(),
+        casino: `
+🎰 Casino Commands
+
+!slots
+!blackjack
+!roulette
+!coinflip
+!craps
+!holdem
+
+Gamble responsibly. The house always has a chance to win.
+        `.trim(),
+        profile: `
+👤 Profile Commands
+
+!profile - View your profile and skill levels
 !balance - View your Teo Coin balance
-!inventory - View coins, titles, boosts, fish, and collectibles
-!achievements - View achievements and how to unlock them
+!achievements - View your achievements
 !leaderboard - View the richest users
-!payouts - View game payouts
-!premium - Check Premium status and renewal date
-!premiumperks - View Premium benefits
-!premiumshop - View Premium titles and profile cosmetics
-!premiumbadge <member|supporter|investor|og> - Choose a Premium badge
-!premiumcolor <green|blue|purple|gold|black|off> - Choose a Premium profile color
-!premiumcard <chips|fast|hiroller|galaxy|lostmind|off> - Choose a Premium profile card
-!gta6event [start] - View/start the 7-day event (owner only to start)
+        `.trim()
+    };
 
-🛒 **Slug Co. Store**
-!shop - View the main store
-!buy <item> [amount] - Purchase item(s) with Teo Coins
-!boostshop - View boosts
-!buyboost <item> [amount] - Purchase boost(s)
-!title <title> - Equip an unlocked title
-!profilebackground <color> - Equip an owned profile card background
-!orders - View pending orders
+    if (!Object.hasOwn(helpTexts, helpTopic)) {
+        return message.reply(
+            "Unknown help topic. Try `!help`, `!help economy`, `!help fishing`, `!help casino`, or `!help profile`."
+        );
+    }
 
-💰 **Economy**
-!daily - Claim your daily reward
-!work - Work for Teo Coins
-!beg - Ask for Teo Coins (6-hour cooldown)
-!crime - Commit a crime for a chance at coins
-!rob @user - Attempt a robbery (1-day cooldown; 3 days per target)
-!give @user <amount> - Send Teo Coins
-
-🎣 **Fishing**
-!fish - Fish (15% chance of junk; 1-minute cooldown, 30 seconds with a Fishing Boat)
-!fishdex - View your permanent fish collection
-!sellfish <fish|all> [amount] - Sell caught fish
-!sellcollectible <name|all> [amount] - Sell collectibles
-!fishingrod [rod] - View or equip an owned rod
-
-⛳ **Golf**
-!golf - Play a golf round (1-hour cooldown)
-
-🎰 **Casino**
-!coinflip <bet> <heads/tails>
-!slots <bet>
-!holdem <bet> - Play Texas Hold 'Em
-!blackjack <bet> - Start a Blackjack hand
-!hit / !stand / !doubledown - Play your active Blackjack hand
-!craps <bet>
-!roulette <bet> <red/black/odd/even/number>
-!roulette number <0-36> <amount>
-!lastspin <red/black/odd/even/high/low> - Free daily spin under 1,000 TC
-!lastspin number <0-36> - Choose a number for your free daily spin
-
-🏀 **NBA**
-!games - View today's games
-!standings - View conference standings
-!teams - List NBA teams
-!divisions - View NBA divisions
-!champions - View NBA championship history
-!randomteam - Get a random NBA team
-
-🎉 **Other**
-!roll - Roll a die
-!8ball <question> - Ask the magic 8-ball
-!joke - Get a random joke
-!ping - Check whether the bot is responsive
-!about - View bot information
-!help - Show this command list
-
-    `.trim();
+    const helpText = helpTexts[helpTopic];
     const maxPageLength = 1750;
     const lines = helpText.split("\n");
     const pages = [];
